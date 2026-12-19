@@ -16,12 +16,12 @@ The system takes raw intercepted I/Q baseband recordings (in `.cf32`, `.wav`, `.
 RAW IQ / WAV (.cf32, .wav, .iq, .raw, .bin)
                     │
                     ▼
-     1. INGEST & FORENSICS (Sinchana)
+     1. INGEST & FORENSICS 
         - Energy burst detection
         - Time-domain statistics & I/Q balance
                     │
                     ▼
-     2. BLIND DSP ESTIMATION (Sinchana)
+     2. BLIND DSP ESTIMATION 
         - Cyclic baud rate estimation
         - FFT carrier frequency offset (CFO)
         - Occupied bandwidth (OBW)
@@ -29,27 +29,27 @@ RAW IQ / WAV (.cf32, .wav, .iq, .raw, .bin)
         - Swami & Sadler higher-order cumulants (|C20|, |C40|, C42)
                     │
                     ▼
-     3. AUTOMATIC MODULATION CLASSIFICATION (Harsh & Archit)
-        - 15-feature Calibrated Random Forest (Harsh)
-        - Deterministic Decision Tree Rule AMC (Archit)
-        - N5 Hybrid Consensus Engine (Archit)
+     3. AUTOMATIC MODULATION CLASSIFICATION 
+        - 15-feature Calibrated Random Forest 
+        - Deterministic Decision Tree Rule AMC 
+        - N5 Hybrid Consensus Engine 
                     │
                     ▼
-     4. DEMODULATION & FEC DECODING (Arpit)
+     4. DEMODULATION & FEC DECODING 
         - Baseband constellation slicer (BPSK, QPSK, 8PSK, 16QAM, 64QAM, 2FSK, 4FSK)
         - Matrix & convolutional de-interleaving
         - Viterbi convolutional decoder (k=7, r=1/2), Reed-Solomon RS(255,223), BCH
         - Hardware CRC-16 / CRC-32 syndrome verification
                     │
                     ▼
-     5. HYPOTHESIS & CONFIDENCE ENGINE (Archit)
+     5. HYPOTHESIS & CONFIDENCE ENGINE 
         - Evidence Ledger & Multi-Window Agreement
         - N2 Defensible Confidence Calculation (bounded in [0.0, 1.0])
         - Deterministic Evidence Ladder (Tiers L1 through L5)
         - UNKNOWN Abstention System (prevents low-confidence hallucinations)
                     │
                     ▼
-     6. SIGNAL OBSERVATORY & GUI (Himanshu)
+     6. SIGNAL OBSERVATORY & GUI 
         - Interactive Plotly Time Waveform, Welch PSD Spectrum, & Constellation
         - Live KPI dashboard, Decoder Telemetry, & Forensic Evidence Inspector
         - Cryptographic Evidence Bundle Export (.zip + SHA-256 manifest)
